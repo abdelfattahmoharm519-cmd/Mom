@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدية لماما ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;font-family:Tahoma;
+ background:linear-gradient(135deg,#ffe1eb,#f5dcff,#fff1f5);
+ color:#9d4269;
+}
+.card{
+ width:100%;max-width:650px;
+ background:white;padding:30px 24px;
+ border-radius:28px;text-align:center;
+ box-shadow:0 15px 45px #bd719344;
+}
+.heart{font-size:55px;animation:beat 1s infinite}
+h1{color:#c04e7c}
+input{
+ width:100%;padding:15px;
+ border:2px solid #f3c1d5;
+ border-radius:13px;font-size:18px;
+ text-align:center;margin:15px 0;
+}
+button{
+ border:0;border-radius:30px;
+ padding:14px 24px;font-size:17px;
+ background:#e875a0;color:white;
+ cursor:pointer;font-weight:bold;
+ margin:10px;
+}
+.poem{
+ display:none;background:#fff4f8;
+ border-radius:20px;padding:22px;
+ margin-top:20px;line-height:2.4;
+ font-size:18px;
+ animation:show 1s;
+}
+.poem p{margin:5px 0}
+#feedback{line-height:2;margin:15px}
+.footer{margin-top:20px;color:#c58aa2}
+@keyframes beat{50%{transform:scale(1.15)}}
+@keyframes show{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<div class="heart">❤️</div>
+<h1>إلى أجمل ماما في الدنيا</h1>
+
+<div id="question">
+<p>عندي ليكي سؤال يا ماما 🥰</p>
+<h2>إيه أكتر حاجة مروان بيحبها؟</h2>
+
+<input id="answer" placeholder="اكتبي الإجابة هنا">
+
+<br>
+<button onclick="checkAnswer()">تأكيد الإجابة ❤️</button>
+<div id="feedback"></div>
+</div>
+
+<!-- المفاجأة الأولى -->
+<div class="poem" id="poem1">
+<h2>🌹 أول مفاجأة 🌹</h2>
+
+<p>يا أمي يا أجمل حكاية في عمري</p>
+<p>يا ضحكة بتنور أيامي ودهري</p>
+<p>يا حضن أمان وقت خوفي وتعبـي</p>
+<p>يا أغلى من الدنيا وكل اللي فيها</p>
+<p>لو خيروني بين العالم أختارك</p>
+<p>وأفضل طول عمري أدعي وأشكر ربنا عليكِ</p>
+
+<br>
+<button onclick="showSecond()">افتحي المفاجأة التانية 🎁</button>
+</div>
+
+<!-- المفاجأة الثانية -->
+<div class="poem" id="poem2">
+<h2>🎂 المفاجأة الأخيرة 🎂</h2>
+<h3>قصيدة عيد ميلاد ماما ❤️</h3>
+
+<p>يا أمي يا أجمل زهرة في البستان</p>
+<p>يا نور عيوني وأغلى إنسان</p>
+<p>في يوم ميلادك بتهنى الأيام</p>
+<p>وتضحك الدنيا ويختفي الآلام</p>
+<p>ربنا يخليكي ليا طول الزمان</p>
+<p>وكل سنة وإنتِ حبي وأماني ❤️</p>
+
+<h2>بحبك يا ماما ❤️</h2>
+<h3>من ابنك مروان 🎀</h3>
+</div>
+
+<div class="footer">
+صُنعت بكل الحب لأغلى ماما 🌷
+</div>
+
+</div>
+
+<script>
+function checkAnswer(){
+ let a=document.getElementById("answer").value
+ .trim().replace(/[أإآ]/g,"ا")
+ .replace(/ة/g,"ه").replace(/ى/g,"ي")
+ .replace(/\s/g,"");
+
+ if(a===""){
+  document.getElementById("feedback").innerHTML=
+  "اكتبي إجابتك يا ماما ❤️";
+  return;
+ }
+
+ if(a.includes("انت")||a.includes("ماما")||a.includes("امي")){
+  document.getElementById("question").style.display="none";
+  document.getElementById("poem1").style.display="block";
+  celebrate();
+ }else{
+  document.getElementById("feedback").innerHTML=
+  "فكري تاني يا ماما 🥹❤️";
+ }
+}
+
+function showSecond(){
+ document.getElementById("poem2").style.display="block";
+ document.getElementById("poem2").scrollIntoView({
+  behavior:"smooth"
+ });
+ celebrate();
+}
+
+function celebrate(){
+ for(let i=0;i<25;i++){
+  let x=document.createElement("span");
+  x.innerHTML=["❤️","🌸","💕","✨"][Math.floor(Math.random()*4)];
+  x.style.position="fixed";
+  x.style.left=Math.random()*100+"vw";
+  x.style.top="-30px";
+  x.style.fontSize="25px";
+  x.style.zIndex="10";
+  document.body.appendChild(x);
+
+  let y=-30;
+  let t=setInterval(()=>{
+   y+=5;x.style.top=y+"px";
+   if(y>innerHeight){
+    clearInterval(t);x.remove();
+   }
+  },35);
+ }
+}
+</script>
+
+</body>
+</html>
